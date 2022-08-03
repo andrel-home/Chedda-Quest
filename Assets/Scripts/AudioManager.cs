@@ -8,5 +8,8 @@ public class AudioManager : MonoBehaviour
         AudioSource source = gameObject.AddComponent<AudioSource>();
         source.clip = clip;
         source.volume = 1;
+        
     }
+
+
 }
