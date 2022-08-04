@@ -7,6 +7,7 @@ public class Speaker
 {
     public string name;
     public Color textColor;
-    public Texture2D image;
+    public Sprite image;
     public AudioClip[] voice;
+    public float speakerPitch = 1;
 }

@@ -10,20 +10,20 @@ public class Conversation : MonoBehaviour
     private List<string> conversationList; 
     private int conversationLine = 0;
     public TextMeshProUGUI chatBox;
+    public TextMeshProUGUI nameBox;
     private IEnumerator speaking;
     private float talkingSpeed = 0.05f;
     private bool finishedTalking = true;
     public Speaker[] speakers;
     public AudioSource source;
-    private float soundSpeed = 1f;
-    private int currentSpeaker = 0;
+    public int currentSpeaker = 1;
     [SerializeField] Animator animator;
     public Image characterImage;
     public bool conversationOpen = false;
-    
+    public bool autoProceed = false;
 
     public void StartConversation(){
-        animator.SetTrigger("Open");
+        animator.SetTrigger("OpenConversation");
         conversationOpen = true;
         NextLine();
     }
@@ -31,7 +31,7 @@ public class Conversation : MonoBehaviour
     void EndConversation(){
         finishedTalking = true;
         conversationOpen = false;
-        animator.SetTrigger("Close");
+        animator.SetTrigger("CloseConversation");
     }
 
     // Start is called before the first frame update
@@ -51,11 +51,7 @@ public class Conversation : MonoBehaviour
             print("Next");
             talkingSpeed = 0.01f;
             // soundSpeed = 2f;
-
-            if (conversationLine == conversationList.Count || finishedTalking) {
-                EndConversation();
-                return;
-            }
+            if (autoProceed) return;
             NextLine();
         }
 
@@ -67,7 +63,18 @@ public class Conversation : MonoBehaviour
     }
 
     void NextLine(){
+        if (conversationLine == conversationList.Count && finishedTalking) {
+            EndConversation();
+            return;
+        } else if (!finishedTalking){
+            return;
+        }
+        
         finishedTalking = false;
+        characterImage.sprite = speakers[currentSpeaker].image;
+        source.pitch = speakers[currentSpeaker].speakerPitch;
+        nameBox.text = $"{speakers[currentSpeaker].name}:";
+        print(source.pitch);
         StartCoroutine(ConversationSpeak(speakers[currentSpeaker].voice));
         if (speaking != null){
             StopCoroutine(speaking);
@@ -83,7 +90,7 @@ public class Conversation : MonoBehaviour
     }
 
     IEnumerator TypeOutText(List<string> text){
-        yield return new WaitForSeconds(0.1f);
+        yield return new WaitForSeconds(0.3f);
         string currentString = "";
         foreach(string letter in text){
             currentString += letter;
@@ -91,6 +98,10 @@ public class Conversation : MonoBehaviour
             yield return new WaitForSeconds(talkingSpeed);
         }
         finishedTalking = true;
+        if (autoProceed){
+            yield return new WaitForSeconds(1f);
+            NextLine();
+        }
     }
 
     void RunCommand(string command){
@@ -103,7 +114,6 @@ public class Conversation : MonoBehaviour
         while(!finishedTalking){
             int randomSound = Random.Range(0, clips.Length);
             source.clip = clips[randomSound];
-            source.pitch = soundSpeed;
             source.Play();
             while (source.isPlaying) {
                 yield return new WaitForSeconds(0.1f);

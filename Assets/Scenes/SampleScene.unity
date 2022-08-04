@@ -987,24 +987,34 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   txt: {fileID: 4900000, guid: 0b3b582879980ea4887afe3cefa2b4a9, type: 3}
   chatBox: {fileID: 569527013}
+  nameBox: {fileID: 1470981231}
   speakers:
   - name: You
     textColor: {r: 0, g: 0, b: 0, a: 0}
-    image: {fileID: 0}
+    image: {fileID: 21300000, guid: 34d1fbcef4b887d4bbfbbb4e6115ee97, type: 3}
     voice:
     - {fileID: 8300000, guid: 3e65a763ef868484eaab0803f432e57e, type: 3}
     - {fileID: 8300000, guid: 28b5450ed4704f14dac0f83ee84b8f9e, type: 3}
     - {fileID: 8300000, guid: 2ff229404c0293244ae0c4d554cabc84, type: 3}
     - {fileID: 8300000, guid: 605bd2ed8af8321419922defe3eb4740, type: 3}
     - {fileID: 8300000, guid: 2a89071d8e1f5174496332fea8129a97, type: 3}
+    speakerPitch: 1.5
   - name: Jond
     textColor: {r: 0, g: 0, b: 0, a: 0}
-    image: {fileID: 0}
-    voice: []
+    image: {fileID: 21300000, guid: 26abeb5a30361a14c9741d744bfaae54, type: 3}
+    voice:
+    - {fileID: 8300000, guid: a2196880d27ca6a4a9624e9a858a3dc0, type: 3}
+    - {fileID: 8300000, guid: 51e2637f2357e7f4fba97fc0aeea5157, type: 3}
+    - {fileID: 8300000, guid: 116416e14b74aca45b19d009bb400c86, type: 3}
+    - {fileID: 8300000, guid: f3fd2197a04323547a99760208d70fc2, type: 3}
+    - {fileID: 8300000, guid: 1ee9efef644dca946aca1ac979dc8e2b, type: 3}
+    speakerPitch: 1
   source: {fileID: 985238121}
+  currentSpeaker: 1
   animator: {fileID: 985238122}
-  characterImage: {fileID: 985238118}
+  characterImage: {fileID: 1257909301}
   conversationOpen: 0
+  autoProceed: 1
 --- !u!82 &985238121
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1266,7 +1276,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: 0, y: -100}
+  m_AnchoredPosition: {x: -15, y: -100}
   m_SizeDelta: {x: 150, y: 150}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!114 &1257909301
@@ -1289,7 +1299,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 34d1fbcef4b887d4bbfbbb4e6115ee97, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1861,6 +1871,73 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -2441658414131813105, guid: 1854673c735f76c448b3f23e2b93f94c, type: 3}
+--- !u!1 &1596586696
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1596586700}
+  - component: {fileID: 1596586699}
+  - component: {fileID: 1596586698}
+  - component: {fileID: 1596586697}
+  m_Layer: 0
+  m_Name: Cube
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1596586697
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1596586696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 552ba58540be0dc42ad2784af73e91d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!65 &1596586698
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1596586696}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!33 &1596586699
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1596586696}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!4 &1596586700
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1596586696}
+  m_LocalRotation: {x: -0, y: -0.15956408, z: -0, w: 0.9871876}
+  m_LocalPosition: {x: -111.5, y: 4.8, z: 65.4}
+  m_LocalScale: {x: 77.66813, y: 24.002, z: 5.9045}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 7
+  m_LocalEulerAnglesHint: {x: 0, y: -18.363, z: 0}
 --- !u!64 &1629602679
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -3423,7 +3500,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -6922793697723135513, guid: 1854673c735f76c448b3f23e2b93f94c, type: 3}
+  - {fileID: 2100000, guid: 0e6978e7a9643e647991a1a83ba50259, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
