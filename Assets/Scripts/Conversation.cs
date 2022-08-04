@@ -48,7 +48,6 @@ public class Conversation : MonoBehaviour
     {
         if (!conversationOpen) return;
         if (Input.GetKeyDown("space")) {
-            print("Next");
             talkingSpeed = 0.01f;
             // soundSpeed = 2f;
             if (autoProceed) return;
@@ -70,8 +69,9 @@ public class Conversation : MonoBehaviour
             return;
         }
         string currentLine = conversationList[conversationLine];
-        string command = currentLine.Split("[", "]");
-        if (command){
+        string command = currentLine.Split('[', ']')[0];
+        print(command);
+        if (command == null){
             conversationLine += 1;
             RunCommand(command);
             NextLine();
@@ -85,7 +85,6 @@ public class Conversation : MonoBehaviour
         characterImage.sprite = speakers[currentSpeaker].image;
         source.pitch = speakers[currentSpeaker].speakerPitch;
         nameBox.text = $"{speakers[currentSpeaker].name}:";
-        print(source.pitch);
         StartCoroutine(ConversationSpeak(speakers[currentSpeaker].voice));
         if (speaking != null){
             StopCoroutine(speaking);
@@ -116,9 +115,7 @@ public class Conversation : MonoBehaviour
     }
 
     void RunCommand(string command){
-        if (command == "SWITCH") {
-            return;
-        }
+        print(command);
     }
 
     public IEnumerator ConversationSpeak(AudioClip[] clips){
