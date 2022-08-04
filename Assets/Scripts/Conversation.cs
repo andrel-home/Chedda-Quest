@@ -69,7 +69,10 @@ public class Conversation : MonoBehaviour
         } else if (!finishedTalking){
             return;
         }
-        
+        string[] splitAtSpeaker = conversationList[conversationLine].Split(": ");
+        string lineToSpeak = splitAtSpeaker[1];
+        currentSpeaker = int.Parse(splitAtSpeaker[0]);
+
         finishedTalking = false;
         characterImage.sprite = speakers[currentSpeaker].image;
         source.pitch = speakers[currentSpeaker].speakerPitch;
@@ -80,7 +83,7 @@ public class Conversation : MonoBehaviour
             StopCoroutine(speaking);
         }
         List<string> characterList = new List<string>();
-        foreach(char letter in conversationList[conversationLine].ToCharArray()) {
+        foreach(char letter in lineToSpeak.ToCharArray()) {
             characterList.Add(letter.ToString());
         }
         speaking = TypeOutText(characterList);
