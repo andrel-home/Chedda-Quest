@@ -1,5 +1,4 @@
-0: Hey man, you got some ched [Jond].
-[Yeah]
-1: Nah man, I'm just fishin.
+0: Hey man, you got some cheddar?
+1: EVICTION NOTICE, Dear tenant, you are hearby notified that, under the terms of the lease agreemant dated 03/06/2008, (the "Lease") for the rent and use of the premises listed above now occupied by you:
 0: Please man, they are going to take my wife and children
 1: Not my problem, I'm fishin.

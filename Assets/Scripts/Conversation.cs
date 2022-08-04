@@ -16,13 +16,18 @@ public class Conversation : MonoBehaviour
     private bool finishedTalking = true;
     public Speaker[] speakers;
     public AudioSource source;
-    public int currentSpeaker = 1;
+    public int currentSpeaker = 0;
     [SerializeField] Animator animator;
     public Image characterImage;
     public bool conversationOpen = false;
     public bool autoProceed = false;
 
     public void StartConversation(){
+        string text = txt.text;
+        conversationList = new List<string>();
+        conversationList.AddRange(text.Split("\n"));
+        currentSpeaker = 0;
+        conversationLine = 0;
         animator.SetTrigger("OpenConversation");
         conversationOpen = true;
         NextLine();
@@ -35,12 +40,6 @@ public class Conversation : MonoBehaviour
     }
 
     // Start is called before the first frame update
-    void Start()
-    {
-        string text = txt.text;
-        conversationList = new List<string>();
-        conversationList.AddRange(text.Split("\n"));
-    }
     
 
     // Update is called once per frame
@@ -69,14 +68,16 @@ public class Conversation : MonoBehaviour
             return;
         }
         string currentLine = conversationList[conversationLine];
-        string command = currentLine.Split('[', ']')[0];
-        print(command);
-        if (command == null){
-            conversationLine += 1;
-            RunCommand(command);
-            NextLine();
-            return;
-        }
+        // print(currentLine.Split('[', ']')[0]);
+        // string command = currentLine.Split('[', ']')[0];
+        // print(command);
+        // if (command == null){
+        //     print("Yes");
+        //     conversationLine += 1;
+        //     RunCommand(command);
+        //     NextLine();
+        //     return;
+        // }
         string[] splitAtSpeaker = currentLine.Split(": ");
         string lineToSpeak = splitAtSpeaker[1];
         currentSpeaker = int.Parse(splitAtSpeaker[0]);
