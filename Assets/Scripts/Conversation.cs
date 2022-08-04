@@ -69,7 +69,15 @@ public class Conversation : MonoBehaviour
         } else if (!finishedTalking){
             return;
         }
-        string[] splitAtSpeaker = conversationList[conversationLine].Split(": ");
+        string currentLine = conversationList[conversationLine];
+        string command = currentLine.Split("[", "]");
+        if (command){
+            conversationLine += 1;
+            RunCommand(command);
+            NextLine();
+            return;
+        }
+        string[] splitAtSpeaker = currentLine.Split(": ");
         string lineToSpeak = splitAtSpeaker[1];
         currentSpeaker = int.Parse(splitAtSpeaker[0]);
 
