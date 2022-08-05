@@ -14,15 +14,22 @@ public class Conversation : MonoBehaviour
     private IEnumerator speaking;
     private float talkingSpeed = 0.05f;
     private bool finishedTalking = true;
-    public Speaker[] speakers;
     public AudioSource source;
     public int currentSpeaker = 0;
     [SerializeField] Animator animator;
     public Image characterImage;
     public bool conversationOpen = false;
-    public bool autoProceed = false;
+    public bool cutscene = false;
+    public bool autoProceed;
+    private Player player;
+    [SerializeField] List<Character> characters;
 
+    void Start(){
+        player = FindObjectOfType<Player>();
+    }
     public void StartConversation(){
+        autoProceed = !cutscene;
+        player.inputEnabled = !cutscene;
         string text = txt.text;
         conversationList = new List<string>();
         conversationList.AddRange(text.Split("\n"));
@@ -83,10 +90,10 @@ public class Conversation : MonoBehaviour
         currentSpeaker = int.Parse(splitAtSpeaker[0]);
 
         finishedTalking = false;
-        characterImage.sprite = speakers[currentSpeaker].image;
-        source.pitch = speakers[currentSpeaker].speakerPitch;
-        nameBox.text = $"{speakers[currentSpeaker].name}:";
-        StartCoroutine(ConversationSpeak(speakers[currentSpeaker].voice));
+        characterImage.sprite = characters[currentSpeaker].image;
+        source.pitch = characters[currentSpeaker].speakerPitch;
+        nameBox.text = $"{characters[currentSpeaker].name}:";
+        StartCoroutine(ConversationSpeak(characters[currentSpeaker].voice));
         if (speaking != null){
             StopCoroutine(speaking);
         }

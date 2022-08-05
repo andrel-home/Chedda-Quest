@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.Audio;
 
 [Serializable]
-public class Speaker
+public class Character
 {
     public string name;
     public Color textColor;

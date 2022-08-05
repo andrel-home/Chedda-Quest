@@ -228,10 +228,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fad3ce8605f1f5e4198437d3a09380f9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  conversation: {fileID: 0}
   text: {fileID: 4900000, guid: fbc5d7175ff6a8544877e893d945e434, type: 3}
   speaker:
     name: 
-    textColor: {r: 0, g: 0, b: 0, a: 0}
+    textColor:
+      r: 0
+      g: 0
+      b: 0
+      a: 0
     image: {fileID: 0}
     voice: []
     speakerPitch: 1
@@ -1143,7 +1148,14 @@ MonoBehaviour:
   txt: {fileID: 4900000, guid: 0b3b582879980ea4887afe3cefa2b4a9, type: 3}
   chatBox: {fileID: 569527013}
   nameBox: {fileID: 1470981231}
-  speakers:
+  source: {fileID: 985238121}
+  currentSpeaker: 1
+  animator: {fileID: 985238122}
+  characterImage: {fileID: 1257909301}
+  conversationOpen: 0
+  cutscene: 0
+  autoProceed: 1
+  characters:
   - name: You
     textColor: {r: 0, g: 0, b: 0, a: 0}
     image: {fileID: 21300000, guid: 34d1fbcef4b887d4bbfbbb4e6115ee97, type: 3}
@@ -1154,6 +1166,16 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 605bd2ed8af8321419922defe3eb4740, type: 3}
     - {fileID: 8300000, guid: 2a89071d8e1f5174496332fea8129a97, type: 3}
     speakerPitch: 1.5
+  - name: Jond
+    textColor: {r: 0, g: 0, b: 0, a: 0}
+    image: {fileID: 21300000, guid: 26abeb5a30361a14c9741d744bfaae54, type: 3}
+    voice:
+    - {fileID: 8300000, guid: a2196880d27ca6a4a9624e9a858a3dc0, type: 3}
+    - {fileID: 8300000, guid: 51e2637f2357e7f4fba97fc0aeea5157, type: 3}
+    - {fileID: 8300000, guid: 116416e14b74aca45b19d009bb400c86, type: 3}
+    - {fileID: 8300000, guid: f3fd2197a04323547a99760208d70fc2, type: 3}
+    - {fileID: 8300000, guid: 1ee9efef644dca946aca1ac979dc8e2b, type: 3}
+    speakerPitch: 1
   - name: PolygonHead
     textColor: {r: 0, g: 0, b: 0, a: 0}
     image: {fileID: 21300000, guid: 148cdfc1e89327c42b0407eb1f778d1e, type: 3}
@@ -1164,12 +1186,6 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 35af1ecbd82082942bbe229c433bfb9e, type: 3}
     - {fileID: 8300000, guid: fd8762d7793c0b54284c67d7584f9c4a, type: 3}
     speakerPitch: 1
-  source: {fileID: 985238121}
-  currentSpeaker: 1
-  animator: {fileID: 985238122}
-  characterImage: {fileID: 1257909301}
-  conversationOpen: 0
-  autoProceed: 1
 --- !u!82 &985238121
 AudioSource:
   m_ObjectHideFlags: 0
@@ -2037,7 +2053,7 @@ GameObject:
   - component: {fileID: 1596586700}
   - component: {fileID: 1596586699}
   - component: {fileID: 1596586698}
-  - component: {fileID: 1596586697}
+  - component: {fileID: 1596586701}
   m_Layer: 0
   m_Name: EntranceTrigger
   m_TagString: Untagged
@@ -2045,18 +2061,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1596586697
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1596586696}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 552ba58540be0dc42ad2784af73e91d3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!65 &1596586698
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2093,6 +2097,22 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 8
   m_LocalEulerAnglesHint: {x: 0, y: -18.363, z: 0}
+--- !u!114 &1596586701
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1596586696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ced24da5c2a533c4a9bb64554f4fc65e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  triggerOnce: 0
+  conversationScript: {fileID: 4900000, guid: 0b3b582879980ea4887afe3cefa2b4a9, type: 3}
+  cutscene: 1
+  automaticTrigger: 1
 --- !u!64 &1629602679
 MeshCollider:
   m_ObjectHideFlags: 0

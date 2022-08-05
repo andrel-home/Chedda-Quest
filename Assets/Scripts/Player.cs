@@ -28,7 +28,7 @@ public class Player : MonoBehaviour
     private Vector3 velocity;
     private float xRotation;
     private bool crouching;
-    private bool inputEnabled = true;
+    public bool inputEnabled = true;
 
     private CharacterController controller;
     private Transform head;
