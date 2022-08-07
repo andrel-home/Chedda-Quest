@@ -208,7 +208,6 @@ GameObject:
   - component: {fileID: 61896831}
   - component: {fileID: 61896830}
   - component: {fileID: 61896829}
-  - component: {fileID: 61896828}
   m_Layer: 0
   m_Name: WaterTrigger
   m_TagString: Untagged
@@ -216,30 +215,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &61896828
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 61896827}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fad3ce8605f1f5e4198437d3a09380f9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  conversation: {fileID: 0}
-  text: {fileID: 4900000, guid: fbc5d7175ff6a8544877e893d945e434, type: 3}
-  speaker:
-    name: 
-    textColor:
-      r: 0
-      g: 0
-      b: 0
-      a: 0
-    image: {fileID: 0}
-    voice: []
-    speakerPitch: 1
 --- !u!65 &61896829
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1764,7 +1739,7 @@ Light:
     m_CustomResolution: -1
     m_Strength: 1
     m_Bias: 0
-    m_NormalBias: 0.39
+    m_NormalBias: 0.81
     m_NearPlane: 0.1
     m_CullingMatrixOverride:
       e00: 1

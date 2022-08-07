@@ -41,6 +41,7 @@ public class Conversation : MonoBehaviour
     }
 
     void EndConversation(){
+        player.inputEnabled = true;
         finishedTalking = true;
         conversationOpen = false;
         animator.SetTrigger("CloseConversation");

@@ -54,6 +54,8 @@ public class Player : MonoBehaviour
     void Update()
     {
         HandleGravity();
+        velocity.x = 0; 
+        velocity.z = 0;
         if (inputEnabled) HandleInput();
         HandleCrouch();
 

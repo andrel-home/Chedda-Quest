@@ -14,7 +14,7 @@ public class ConversationTrigger : MonoBehaviour
     }
 
     void OnTriggerStay(){
-        bool triggered = !automaticTrigger && Input.GetKeyDown("e") || automaticTrigger;
+        bool triggered = !automaticTrigger && Input.GetKeyDown("e");
         if (triggered){
             if (conversation.conversationOpen) return;
 
@@ -27,5 +27,21 @@ public class ConversationTrigger : MonoBehaviour
                 return;
             }
         }
+    }
+
+    private void OnTriggerEnter(Collider other) {
+        if (!automaticTrigger) return;
+
+        if (conversation.conversationOpen) return;
+
+        conversation.txt = conversationScript;
+        conversation.cutscene = cutscene;
+        conversation.StartConversation();
+
+        if (triggerOnce) {
+            Destroy(gameObject);
+            return;
+        }
+
     }
 }
