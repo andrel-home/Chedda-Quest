@@ -98,20 +98,17 @@ public class Conversation : MonoBehaviour
         if (speaking != null){
             StopCoroutine(speaking);
         }
-        List<string> characterList = new List<string>();
-        foreach(char letter in lineToSpeak.ToCharArray()) {
-            characterList.Add(letter.ToString());
-        }
-        speaking = TypeOutText(characterList);
+        speaking = TypeOutText(lineToSpeak);
         chatBox.text = "";
         StartCoroutine(speaking);
         conversationLine += 1;
     }
 
-    IEnumerator TypeOutText(List<string> text){
+    IEnumerator TypeOutText(string text){
+        char[] letterArray = text.ToCharArray();
         yield return new WaitForSeconds(0.3f);
         string currentString = "";
-        foreach(string letter in text){
+        foreach(char letter in letterArray){
             currentString += letter;
             chatBox.text = currentString;
             yield return new WaitForSeconds(talkingSpeed);

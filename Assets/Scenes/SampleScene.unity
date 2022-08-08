@@ -208,6 +208,7 @@ GameObject:
   - component: {fileID: 61896831}
   - component: {fileID: 61896830}
   - component: {fileID: 61896829}
+  - component: {fileID: 61896832}
   m_Layer: 0
   m_Name: WaterTrigger
   m_TagString: Untagged
@@ -251,6 +252,22 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 9
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &61896832
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 61896827}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ced24da5c2a533c4a9bb64554f4fc65e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  triggerOnce: 1
+  conversationScript: {fileID: 4900000, guid: b0750a7ad59416b4b8809b76598ebd23, type: 3}
+  cutscene: 0
+  automaticTrigger: 1
 --- !u!1 &82460705
 GameObject:
   m_ObjectHideFlags: 0
@@ -2084,7 +2101,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ced24da5c2a533c4a9bb64554f4fc65e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  triggerOnce: 0
+  triggerOnce: 1
   conversationScript: {fileID: 4900000, guid: 0b3b582879980ea4887afe3cefa2b4a9, type: 3}
   cutscene: 1
   automaticTrigger: 1
