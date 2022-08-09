@@ -6,20 +6,23 @@ public class  Notes : MonoBehaviour
 {
     public float beatTempo;
     public bool hasStarted;
-    public NoteType noteType;
+    public RhythmController.NoteType noteType;
+    public RectTransform note;
+    public float timeElapsed = 0;
     void Start()
     {
-        beatTempo = beatTempo / 60f;
+        beatTempo = beatTempo;
     }
 
     void Update()
     {
-        if (!hasStarted){
+        if (!hasStarted || timeElapsed >= 60){
             if (Input.anyKeyDown){ 
                 hasStarted = true;
             }
         } else{
-            RectTransform.position += new Vector3(0, beatTempo * Time.deltaTime, 0);
+            timeElapsed += Time.deltaTime;
+            note.position += new Vector3(0, beatTempo * Time.deltaTime, 0);
         }
     }
 }

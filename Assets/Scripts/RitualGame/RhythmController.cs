@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class RhythmController : MonoBehaviour
 {
-    enum NoteType {
+    public enum NoteType {
         left,
         right,
         up,
